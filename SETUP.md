@@ -51,7 +51,7 @@ curl -s http://127.0.0.1:4000/v1/chat/completions \
   -d '{"model":"lab-model","messages":[{"role":"user","content":"Reply with exactly: lab works"}],"max_tokens":20}'
 
 # POWERSHELL
-curl.exe -s http://127.0.0.1:4000/v1/chat/completions -H "Authorization: Bearer sk-1234" -H "Content-Type: application/json" -d '{\"model\":\"lab-model\",\"messages\":[{\"role\":\"user\",\"content\":\"Reply with exactly: lab works\"}],\"max_tokens\":20}'
+(irm http://127.0.0.1:4000/v1/chat/completions -Method Post -Headers @{Authorization="Bearer sk-1234"} -ContentType "application/json" -Body '{"model":"lab-model","messages":[{"role":"user","content":"Reply with exactly: lab works"}],"max_tokens":20}').choices[0].message.content 
 ```
 
 
