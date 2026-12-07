@@ -21,8 +21,15 @@ First load might take a while, since it will download some big images.
 After it is done, check with:
 
 ```bash
+
+# GIT BASH
 curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:4000/health/liveliness
+
+# POWERSHELL
+curl.exe -s -o NUL -w "%{http_code}`n" http://127.0.0.1:4000/health/liveliness
 ```
+
+
 
 It should return `200` if everything is running fine.
 
@@ -37,10 +44,14 @@ Should end with `success`. The model is saved in a Docker volume, so you only do
 ## 4. Check it works
 
 ```bash
+# GIT BASH
 curl -s http://127.0.0.1:4000/v1/chat/completions \
   -H "Authorization: Bearer sk-1234" \
   -H "Content-Type: application/json" \
   -d '{"model":"lab-model","messages":[{"role":"user","content":"Reply with exactly: lab works"}],"max_tokens":20}'
+
+# POWERSHELL
+curl.exe -s http://127.0.0.1:4000/v1/chat/completions -H "Authorization: Bearer sk-1234" -H "Content-Type: application/json" -d '{\"model\":\"lab-model\",\"messages\":[{\"role\":\"user\",\"content\":\"Reply with exactly: lab works\"}],\"max_tokens\":20}'
 ```
 
 
